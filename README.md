@@ -1,3 +1,14 @@
+# Active DAPPER paper tracks
+
+- **Claim-native papers:** `src/dapper-paper-claims/` — extraction/packaging, author review and auditable reuse. Preprint target February 1–7, 2027; journal submission end February; venue open.
+- **Papers + resources:** `src/dapper-standard/` — unified scientific knowledge and cross-source reasoning at inference time. Science submission target September 2027.
+- Strategy, evaluation boundaries and schedule: `notes/dapper-two-paper-strategy.md`.
+- Checked precedent: `notes/paper2agent-validation-assessment.md`; publisher PDFs in `sources/paper2agent/`.
+
+Both manuscripts are planned studies, not reports of completed evaluations. The starter-template documentation below is retained for build reference.
+
+---
+
 <a href="https://document.sanitism.dev/manuscript/"><img src="https://sanitism.dev/shots/doc-viewer.jpg" alt="The starter manuscript in document-sanity's interactive HTML viewer: a contents sidebar, the title and authors, and an abstract whose numbers 1,247 and 0.87 are marked as clickable." width="100%"></a>
 
 # document-sanity-template

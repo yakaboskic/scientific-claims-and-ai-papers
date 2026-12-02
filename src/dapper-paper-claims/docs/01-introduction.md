@@ -1,0 +1,9 @@
+# Introduction <!-- \label{sec:introduction} -->
+
+A researcher inheriting a paper's analysis needs to know which result supports a conclusion, under which conditions, and how to inspect or reproduce it. A paper and code repository may contain the necessary material without making those relationships explicit. Finding a relevant sentence or invoking a method is not sufficient if a consumer drops a qualifier, confuses an interpretation with an observation, or cites evidence that does not support the answer.
+
+Paper2Agent demonstrates automated packaging of paper-associated methods into callable tools, with manuscript and supplementary resources and multi-paper composition \cite{miao2026paper2agent}. DAPPER must therefore be compared with this broader system, not with a caricature that only executes code. The question here is whether an explicit, source-linked claim representation adds practical utility beyond strong document access and executable workflows.
+
+We propose a paper-to-DAPPER packaging workflow with optional author review. It separates proposition content, attributed assessment, evidential use and production history, using the existing DAPPER schema where appropriate \cite{dapper2026}. The artifact is a versioned claim bundle linked to the manuscript, figures, tables and available analysis outputs; it does not replace the paper or certify that its claims are true. A companion workflow can expose that bundle to agents through a documented interface.
+
+The intended contribution is a working publishing and reuse method, not only a schema. We plan to test whether another researcher or agent can inspect support, preserve scope and uncertainty, identify missing information and reuse a supported analysis more reliably. Resource-wide integration and reasoning across papers and external biomedical resources are the subject of the separate broader study, not prerequisites for this paper.

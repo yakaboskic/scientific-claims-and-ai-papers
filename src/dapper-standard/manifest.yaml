@@ -1,0 +1,46 @@
+# Broader papers-plus-resources study; separate from dapper-paper-claims.
+
+publication_plan:
+  track: papers-and-resources
+  target_venue: Science
+  submission_target: "September 2027"
+  status: planned evaluation; no empirical results
+  decision_source: "Requester direction 2026-11-24; ../../notes/dapper-two-paper-strategy.md"
+
+metadata:
+  title: "Inference-ready scientific knowledge from papers and biomedical resources with DAPPER"
+  authors:
+    - name: "Author(s) to be confirmed"
+      affiliations: [1]
+  affiliations:
+    1:
+      department: "To be supplied"
+      institution: "To be supplied"
+  abstract: |
+    Scientific papers and biomedical resources encode complementary evidence, but an agent must recover the conditions, assumptions and provenance needed to reason across them. We propose a DAPPER-based method for representing paper claims and resource-derived claims in a common, queryable scientific knowledge base. The method preserves proposition scope, attribution, evidence relationships, source versions, uncertainty and production history, while distinguishing source statements from new computational interpretations. Its target is inference-time agent readiness, not model training. The planned evaluation compares strong native-source and retrieval baselines with a unified DAPPER representation on held-out tasks that require both literature and resource evidence. Outcomes include warranted conclusions, evidence independence, dataset suitability, execution fidelity, citation support and effort. Paper-only, resource-only and relation-ablation conditions test when cross-source access and explicit semantics each matter. No empirical results are reported.
+  keywords: [DAPPER, scientific knowledge base, biomedical resources, literature, inference-time readiness, claims, provenance]
+  template: article
+  word_template: dapper-paper
+  word_styles: dapper-paper
+  html_styles: article
+  render: true
+
+figures:
+  readiness_modes:
+    width: "\\textwidth"
+
+sections:
+  - docs/01-introduction.md
+  - docs/02-methods.md
+  - docs/03-results.md
+  - docs/04-discussion.md
+  - _bibliography
+
+variables:
+  DAPPER_VERSION:
+    value: "0.2.0"
+    provenance:
+      description: DAPPER schema and release version used as the baseline for this draft.
+      source: ../../../../repos/dapper/README.md
+      command: git -C repos/dapper describe --tags --exact-match
+      updated: "2026-11-18"

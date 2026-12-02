@@ -1,0 +1,47 @@
+# Methods <!-- \label{sec:methods} -->
+
+## Preparing an existing resource for inference
+
+The method takes versioned papers and biomedical resources, their documentation and linked evidence, and a defined research task that requires both. Paper extraction and native-resource mapping are separate adapters into the same DAPPER representation; neither silently substitutes for the other. Begin by identifying what a scientist would need to check an answer: the relevant measurement or claim, its conditions and uncertainty, and the source record that supports it. Inventory which of those elements are already explicit in the resource and which require mapping or extraction from linked materials. The proposed implementation uses the public DAPPER model at release {{DAPPER_VERSION}} \cite{dapper2026}.
+
+The output is a **versioned evidence package** with queryable records that link claims to their meaning, scope, evidence and sources, plus a validation report showing what was mapped, left unknown or could not be linked. Record the mapping rules and distinguish source statements from any curator or model interpretation. Check that identifiers resolve to the intended source versions and audit whether representative mappings preserve the meaning of the source. Expose the checked records through a documented query interface without replacing the original resource. Retain access conditions and permitted references to restricted sources rather than copying restricted data.
+
+## Candidate requirements
+
+We organize the initial requirements around questions a downstream consumer should be able to answer. Each item is proposed for discussion, not yet normative.
+
+| Requirement area | Consumer question | Draft expectation |
+|---|---|---|
+| Identity and version | Which exact scientific object and schema version is this? | Preserve stable identifiers, object types, and an explicit model/profile version; distinguish an object identifier from a citation identifier or a storage location. |
+| Proposition and scope | What content is being assessed, and under what conditions? | Represent proposition content separately from assessment; retain qualifiers, population, model, trait, and other meaning-changing scope on or explicitly linked to the proposition. |
+| Attribution | Who or what made, generated, curated, or transformed this record? | Distinguish scientific source authorship from computational generation, extraction, curation, and later publication. Record unknown attribution as unknown, not inferred. |
+| Evidence | What material is offered, and how is it said to bear on the proposition? | Link evidence to its target, record direction and rationale when available, and keep evidence interpretation distinct from computational lineage. |
+| Scores and uncertainty | What does a reported value mean? | Preserve the named metric, scale, interpretation, conditioning data or model, and uncertainty information where supplied; do not infer probability semantics from a numeric range. |
+| Production provenance | Which inputs, software, parameters, and activities produced the record or result? | Link source files and intermediate artifacts to activities, agents, code or workflow versions, and available execution details; preserve gaps rather than fabricate replay information. |
+| Context and limitations | What assumptions or boundaries qualify reuse? | State analytical and biological context separately where they differ, and make assumptions, limitations, and known omissions inspectable. |
+| Access and reuse | May a consumer retrieve and lawfully use each source? | Preserve license, access tier, and data-use conditions as supplied by the authoritative source; never treat a URL as proof of access or permission. |
+| AI involvement | Did an AI system generate, transform, or assess this content? | Identify AI involvement, responsible agents or operators, the relevant model and software versions, and the generated artifact; specify which details are required versus optional after workflow testing. |
+| Textual expression | Which prose passage expresses the structured account? | Keep a natural-language expression linked to the account version, and preserve anchored citations or object references when available. |
+
+## Profile organization
+
+We propose two conformance layers for evaluation. A **core record** would carry enough structure to identify the proposition, assessment, attribution, scope, evidence links where evidence is asserted, and available production provenance. An **extended record** would add workflow replay details, structured mechanistic models, richer score and uncertainty metadata, citation snapshots, machine-assisted text generation records, and domain-specific controlled terms. These names and boundaries are provisional; the final profile should determine which fields are mandatory, conditionally mandatory, recommended, or explicitly unknown.
+
+The proposed profile reuses DAPPER objects wherever their semantics fit. A Proposition holds the evaluated content; a Claim attributes an assessment to that content. Question and KnowledgeGap supply framing; ScientificAccount groups claims and context without assigning an aggregate truth value. ClaimScore retains the type and interpretation of a numeric assessment. EvidenceItem records an evidential use and its target, while PROV-aligned activities and file records describe how artifacts were produced. Paragraph captures a particular textual expression rather than replacing the structured account \cite{dapper2026,prov2013provO}.
+
+## Validation plan
+
+Evaluate the method at each stage so that a failed answer can be traced to conversion, retrieval or synthesis:
+
+1. **Does conversion preserve the source?** Sample native records and linked materials, including cases with missing or conflicting evidence. Independent annotators should label the finding, attribution, scope, evidence location and direction, and reported uncertainty. Domain experts should adjudicate disagreements. Compare the mapped or extracted records with those annotations, and report coverage, source-link accuracy and unsupported additions as well as curator effort.
+2. **Can structured accounts yield faithful, readable paragraphs?** Render DAPPER accounts with a fixed template or generation procedure, then compare them with the source paper's authored paragraph and with a text-only generation baseline. Blind reviewers should assess scientific fidelity, coverage of the four paragraph roles, citation resolution and support, readability, and editing burden. Explicitly score unsupported additions and omitted qualifications; fluency alone is not a success measure.
+3. **Do structured records help consumers reason?** Compare matched-information conditions: source prose alone; conventional paper or dataset metadata with available provenance links; a DAPPER account; and a DAPPER account plus its rendered paragraph. Use prespecified tasks for finding a result, preserving its scope, tracing a claim to evidence and sources, recognizing conflicting evidence, and synthesizing claims under a stated question. Hold source materials and information access constant, document model and prompt versions, randomize condition order, and use blinded human scoring for answer correctness, scope fidelity, citation quality, and unsupported assertions. QASPER and SciFact can inform task design, but their benchmarks do not by themselves test the full DAPPER workflow.
+4. **Can the records be validated and maintained?** Extend current schema and provenance checks only where use cases expose a gap; test required links, target consistency, version compatibility, citation anchors, and preservation of unknown or restricted information. Review the resulting profile with domain researchers, data stewards, ontology and standards experts, and AI-system developers.
+
+**Blockers before a confirmatory study:** choose the first research domain and intended users; obtain a lawful corpus and representative examples; settle the annotation guide and source-span/citation requirements; define the text-only and metadata baselines; prespecify outcomes, sample size, adjudication, and statistical analysis; decide which DAPPER fields are required versus optional; and establish a community review and versioning process. Until these choices are made and the studies are run, this manuscript reports no empirical performance result.
+
+## Joining paper claims and resource-derived evidence
+
+Preserve the distinction between a paper reporting an observation, a resource storing the same observation, and a new analysis of independently generated data. Link shared datasets and production activities so duplicate records and reused cohorts cannot masquerade as independent support. Align entities and meaning-changing qualifiers before comparison; mark uncertain alignments rather than treating shared identifiers as scientific equivalence.
+
+For a paper-nominated gap, test whether an available resource actually contains suitable measurements, populations and analysis permissions. A valid outcome can be that no resource supports the proposed test. Where execution is possible, record inputs, source versions, parameters and outputs and obtain independent checks of both computational reproduction and the warranted conclusion. Compare structured versus content-matched prose packages to distinguish representation effects from the effect of extra annotations.

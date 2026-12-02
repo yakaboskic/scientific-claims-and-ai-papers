@@ -1,0 +1,99 @@
+colors:
+  primary: 273746
+  secondary: 52616B
+  accent: 8A3B3B
+  text: 202124
+  textLight: 5F6368
+  textMuted: 777777
+  background: FFFFFF
+  backgroundAlt: F5F6F7
+  backgroundMuted: F8F8F8
+  border: D2D6DA
+  borderLight: E3E6E8
+  success: 287D5A
+  warning: B7791F
+  warningBg: FFF7E6
+  error: A33A3A
+  info: 356B8C
+  heading1: 202124
+  heading2: 273746
+  heading3: 52616B
+fonts:
+  heading: Arial
+  body: Georgia
+  mono: Consolas
+fontSizes:
+  title: 48
+  h1: 30
+  h2: 25
+  h3: 22
+  body: 22
+  small: 19
+  caption: 18
+  label: 20
+spacing:
+  paragraph:
+    after: 132
+    afterSmall: 72
+    afterLarge: 240
+  heading:
+    h1:
+      before: 360
+      after: 120
+    h2:
+      before: 240
+      after: 96
+    h3:
+      before: 180
+      after: 72
+  lineHeight: 276
+  lineHeightTight: 240
+listStyles:
+  bullet:
+    font: Georgia
+    size: 22
+    color: 202124
+  numbered:
+    font: Georgia
+    size: 22
+    color: 202124
+tableStyles:
+  default:
+    headerBackground: 273746
+    headerTextColor: FFFFFF
+    headerFont: Arial
+    headerSize: 20
+    headerBold: true
+    bodyTextColor: 202124
+    bodyFont: Georgia
+    bodySize: 20
+    rowEven: FFFFFF
+    rowOdd: F5F6F7
+    border: D2D6DA
+    borderWidth: 4
+  subtle:
+    headerBackground: E9ECEF
+    headerTextColor: 202124
+    headerFont: Arial
+    headerSize: 20
+    headerBold: true
+    bodyTextColor: 202124
+    bodyFont: Georgia
+    bodySize: 20
+    rowEven: FFFFFF
+    rowOdd: FFFFFF
+    border: E3E6E8
+    borderWidth: 4
+noteStyles:
+  warning:
+    background: FFF7E6
+    borderColor: B7791F
+  info:
+    background: EAF2F7
+    borderColor: 356B8C
+  success:
+    background: EAF4EF
+    borderColor: 287D5A
+  error:
+    background: F9EDED
+    borderColor: A33A3A

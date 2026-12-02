@@ -1,0 +1,57 @@
+# Companion paper, not a replacement for dapper-standard.
+
+metadata:
+  title: From papers to auditable scientific claims with DAPPER
+  authors:
+  - name: Author(s) to be confirmed
+    affiliations:
+    - 1
+  affiliations:
+    1:
+      department: To be supplied
+      institution: To be supplied
+  abstract: 'Scientific papers communicate findings in prose, figures and tables, while the evidence and analyses needed to
+    inspect those findings remain distributed across supplementary materials and repositories. We propose a DAPPER-based workflow
+    that extracts and packages a paper''s claims with explicit scope, attribution, uncertainty, evidence locators and available
+    production provenance. Authors can review the resulting records and publish a versioned, queryable claim bundle alongside
+    the conventional manuscript. Unlike treating an executable tool interface as sufficient, the workflow exposes what each
+    finding asserts and what supports it. The planned evaluation separately tests extraction fidelity, structural validity,
+    authoring effort and downstream reuse against strong full-source retrieval, generic structured extraction and Paper2Agent
+    conditions. Automatic and author-reviewed packaging are separate conditions, with content-matched controls for additional
+    curation. Held-out tasks assess evidence tracing, qualified answers, abstention and supported analysis reuse. This draft
+    describes a proposed method and evaluation; no empirical performance or adoption results are reported.
+
+    '
+  keywords:
+  - DAPPER
+  - scientific claims
+  - paper packaging
+  - evidence
+  - provenance
+  - inference-time readiness
+  template: article
+  word_template: dapper-paper
+  word_styles: dapper-paper
+  html_styles: article
+  render: true
+sections:
+- docs/01-introduction.md
+- docs/02-methods.md
+- docs/03-results.md
+- docs/04-discussion.md
+- _bibliography
+variables:
+  DAPPER_VERSION:
+    value: 0.2.0
+    provenance:
+      description: DAPPER schema and release version used as the baseline for this draft.
+      source: ../../../../repos/dapper/README.md
+      command: git -C repos/dapper describe --tags --exact-match
+      updated: '2026-11-18'
+publication_plan:
+  track: claim-native-papers
+  preprint_target: February 1–7, 2027
+  submission_target: KDD 2027 second cycle; expected February 2027, exact deadline unannounced
+  target_venue: KDD-type ML/AI conference (provisional; track and alternate venue depend on results and official call)
+  status: Proposed method and evaluation; no empirical results
+  decision_source: Requester direction, 2026-11-24
